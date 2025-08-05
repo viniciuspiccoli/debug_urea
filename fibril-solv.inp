@@ -1,0 +1,32 @@
+tolerance 2.0
+seed 42
+add_box_sides 1.0
+
+output /home/icampos/md/output/research/2-NAMD-TO-GROMACS/DP_5//solv/fibril-solv.pdb
+
+filetype pdb
+
+
+nloop0 1000
+
+#CELLULOSE ELEMENTARY FIBRIL
+
+#cellulose fibril - central - 0
+structure /home/icampos/md/output/research/2-NAMD-TO-GROMACS/DP_5//fibril/crystal.pdb
+ number 1
+  center
+ fixed 0.0 0.0 0.0 0.0 0.0 0.0
+end structure
+
+#cosolvent: urea
+structure /home/icampos/md/output/research/2-NAMD-TO-GROMACS/DP_5//inputs/pdb/urea.pdb
+  number 2352
+  inside box -41.992 -48.415 -57.656 41.992 48.414 57.656 
+end structure
+
+#solvent: water
+structure /home/icampos/md/output/research/2-NAMD-TO-GROMACS/DP_5//inputs/pdb/water.pdb
+  number 23769
+  inside box -41.992 -48.415 -57.656 41.992 48.414 57.656 
+end structure
+

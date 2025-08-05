@@ -1,0 +1,44 @@
+#define _ff_opls
+#define _ff_oplsaa
+
+; Include forcefield parameters
+#include "oplsaa.ff/forcefield.itp"
+
+; load atom types and molecules
+;#include "glic.itp" 
+;#include "/home/viniciusp/doutorado/ff_opls_vsil/VSIL/ITP/BMIM_atomtypes_VSIL.itp" 
+;#include "/home/viniciusp/doutorado/ff_opls_vsil/VSIL/ITP/Cl_VSIL.itp" 
+;#include "/home/viniciusp/doutorado/ff_opls_vsil/VSIL/ITP/BMIM_VSIL.itp"
+
+#include "chain_atomtypes.itp"
+;#include "urea_atomtypes.itp"
+#include "chain.itp"
+#include "urea.itp"
+
+; position restrain for cellulose
+#ifdef POSRES
+#include "./posre_cellulose.itp"
+#endif
+
+; Include water topology
+#include "oplsaa.ff/tip3p.itp"
+
+#ifdef POSRES_WATER
+; Position restraint for each water oxygen
+[ position_restraints ]
+;  i funct       fcx        fcy        fcz
+   1    1       1000       1000       1000
+#endif
+
+; Include topology for ions
+#include "oplsaa.ff/ions.itp"
+
+[ system ]
+; Name
+fibril
+
+[ molecules ]
+; Compound        #mols
+BGLC	18
+SOL	23769
+URE	5
